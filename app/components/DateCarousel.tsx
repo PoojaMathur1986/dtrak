@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useMemo } from "react";
 
 interface DateCarouselProps {
   selectedDate: Date;
@@ -10,11 +10,13 @@ interface DateCarouselProps {
 export default function DateCarousel({ selectedDate, onDateSelect }: DateCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   
-  const dates = Array.from({ length: 14 }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - 7 + i);
-    return date;
-  });
+  const dates = useMemo(() => {
+    return Array.from({ length: 14 }, (_, i) => {
+      const date = new Date();
+      date.setDate(date.getDate() - 7 + i);
+      return date;
+    });
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -58,7 +60,7 @@ export default function DateCarousel({ selectedDate, onDateSelect }: DateCarouse
                 ${selected 
                   ? 'bg-gradient-to-br from-primary to-primary/80 text-bg scale-110 shadow-lg ring-2 ring-primary/30' 
                   : today 
-                    ? 'bg-accent/20 text-accent border-2 border-accent/40' 
+                    ? 'bg-accent/30 text-accent' 
                     : 'bg-bg/50 text-white hover:bg-bg/70 hover:scale-105'
                 }
               `}
